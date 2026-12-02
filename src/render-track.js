@@ -120,7 +120,7 @@ async function normalizeAudioTrackToAAC(
     inputPath,
     '-af',
     // ffmpeg quirk: aresample needs to come before adelay in the filter chain
-    `aresample=async=1,adelay=${Math.floor(
+    `aresample=async=1:min_hard_comp=0.01,adelay=${Math.floor(
       analysis.startTime * 1000
     )}:all=true`,
     ...getAudioEncoderArgs(),
@@ -148,7 +148,7 @@ async function normalizeAudioTrackToWav(
     '-i',
     inputPath,
     '-af',
-    `aresample=async=1,adelay=${Math.floor(
+    `aresample=async=1:min_hard_comp=0.01,adelay=${Math.floor(
       analysis.startTime * 1000
     )}:all=true`,
     '-ar',
